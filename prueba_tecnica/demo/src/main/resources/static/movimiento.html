@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Movimientos</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>">
+    <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="lib/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .saldo-insuficiente {
+            border-color: #dc3545 !important;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+        }
+        .saldo-suficiente {
+            border-color: #28a745 !important;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25) !important;
+        }
+        .alert-saldo {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 0.75rem 1.25rem;
+            margin-bottom: 1rem;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0">
+                <div class="sidebar" style="min-height: 100vh; background-color: #343a40;">
+                    <div class="p-3">
+                        <h4 class="text-white">
+                            <i class="bi bi-building"></i> Sistema
+                        </h4>
+                    </div>
+                    <nav class="nav flex-column">
+                        <a class="nav-link" href="index.html" style="color: #adb5bd; padding: 12px 20px; border-radius: 5px; margin: 2px 10px;">
+                            <i class="bi bi-house-door"></i> Inicio
+                        </a>
+                        <a class="nav-link" href="persona.html" style="color: #adb5bd; padding: 12px 20px; border-radius: 5px; margin: 2px 10px;">
+                            <i class="bi bi-person-plus"></i> Personas
+                        </a>
+                        <a class="nav-link" href="clientes.html" style="color: #adb5bd; padding: 12px 20px; border-radius: 5px; margin: 2px 10px;">
+                            <i class="bi bi-person-badge"></i> Clientes
+                        </a>
+                                <a class="nav-link" href="cuenta.html" style="color: #adb5bd; padding: 12px 20px; border-radius: 5px; margin: 2px 10px;">
+                                    <i class="bi bi-credit-card"></i> Cuentas
+                                </a>
+                                <a class="nav-link active" href="movimiento.html" style="background-color: #007bff; color: white; padding: 12px 20px; border-radius: 5px; margin: 2px 10px;">
+                                    <i class="bi bi-arrow-left-right"></i> Movimientos
+                                </a>
+                                <a class="nav-link" href="reportes.html" style="color: #adb5bd; padding: 12px 20px; border-radius: 5px; margin: 2px 10px;">
+                                    <i class="bi bi-graph-up"></i> Reportes
+                                </a>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <div class="main-content p-4" style="background-color: #f8f9fa; min-height: 100vh;">
+                    <div class="container mt-5">
+                        <div class="row justify-content-center">
+                            <div class="col-md-10">
+                                <!-- Alerta de éxito -->
+                                <div id="successAlert" class="alert alert-success d-none" role="alert">
+                                    <span id="successMessage"></span>
+                                </div>
+                                
+                                <!-- Alerta de error -->
+                                <div id="errorAlert" class="alert alert-danger d-none" role="alert">
+                                    <span id="errorMessage"></span>
+                                </div>
+                                
+                                <!-- Alerta específica para saldo -->
+                                <div id="saldoAlert" class="alert-saldo d-none" role="alert">
+                                    <i class="bi bi-exclamation-triangle"></i> <strong id="saldoAlertText">No tiene saldo</strong>
+                                </div>
+                                
+                                <!-- Formulario de Movimiento -->
+                                <div class="card">
+                                    <div class="card-header bg-primary text-white">
+                                        <h4 class="mb-0">
+                                            <i class="bi bi-arrow-left-right"></i> Registro de Movimiento
+                                        </h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <form id="movimientoForm">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="cuentaId" class="form-label">
+                                                        <i class="bi bi-credit-card"></i> ID de Cuenta
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <input type="number" class="form-control" id="cuentaId" name="cuentaId" 
+                                                               placeholder="Ej: 1" required>
+                                                        <button type="button" class="btn btn-outline-primary" onclick="obtenerSaldoManual()">
+                                                            <i class="bi bi-arrow-clockwise"></i> Obtener Saldo
+                                                        </button>
+                                                    </div>
+                                                    <div class="form-text">Ingrese el ID de la cuenta asociada y haga clic en "Obtener Saldo"</div>
+                                                </div>
+                                                
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="tipoMovimiento" class="form-label">
+                                                        <i class="bi bi-arrow-up-down"></i> Tipo de Movimiento
+                                                    </label>
+                                                    <select class="form-select" id="tipoMovimiento" name="tipoMovimiento" required>
+                                                        <option value="">Seleccionar tipo de movimiento</option>
+                                                        <option value="DEPOSITO">Depósito</option>
+                                                        <option value="RETIRO">Retiro</option>
+                                                        <option value="TRANSFERENCIA">Transferencia</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="monto" class="form-label">
+                                                        <i class="bi bi-currency-dollar"></i> Valor del Movimiento
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text">$</span>
+                                                        <input type="number" class="form-control" id="monto" name="monto" 
+                                                               placeholder="0.00" step="0.01" min="0.01" required>
+                                                    </div>
+                                                    <div class="form-text">Ingrese el valor del movimiento</div>
+                                                </div>
+                                                
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="fechaMovimiento" class="form-label">
+                                                        <i class="bi bi-calendar"></i> Fecha del Movimiento
+                                                    </label>
+                                                    <input type="datetime-local" class="form-control" id="fechaMovimiento" name="fechaMovimiento" required>
+                                                    <div class="form-text">Seleccione la fecha y hora del movimiento</div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="descripcion" class="form-label">
+                                                        <i class="bi bi-chat-text"></i> Descripción
+                                                    </label>
+                                                    <textarea class="form-control" id="descripcion" name="descripcion" 
+                                                              rows="3" placeholder="Descripción del movimiento (opcional)"></textarea>
+                                                </div>
+                                                
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="saldoAnterior" class="form-label">
+                                                        <i class="bi bi-currency-dollar"></i> Saldo Anterior
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text">$</span>
+                                                        <input type="number" class="form-control" id="saldoAnterior" name="saldoAnterior" 
+                                                               placeholder="0.00" step="0.01" min="0" readonly>
+                                                    </div>
+                                                    <div class="form-text">Saldo anterior de la cuenta (se calcula automáticamente)</div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="saldoNuevo" class="form-label">
+                                                        <i class="bi bi-currency-dollar"></i> Saldo Nuevo
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <span class="input-group-text">$</span>
+                                                        <input type="number" class="form-control" id="saldoNuevo" name="saldoNuevo" 
+                                                               placeholder="0.00" step="0.01" min="0" readonly>
+                                                    </div>
+                                                    <div class="form-text">Nuevo saldo después del movimiento (se calcula automáticamente)</div>
+                                                </div>
+                                                
+                                                <div class="col-md-6 mb-3 d-flex align-items-end">
+                                                    <button type="button" class="btn btn-danger btn-lg me-3" onclick="window.location.href='index.html'">
+                                                        <i class="bi bi-arrow-left"></i> Regresar
+                                                    </button>
+                                                    <button type="submit" class="btn btn-success btn-lg" id="btnGuardar">
+                                                        <i class="bi bi-save"></i> Guardar Movimiento
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                
+                                <!-- SECCIÓN: TABLA DE MOVIMIENTOS -->
+                                <div class="card mt-4">
+                                    <div class="card-header bg-info text-white">
+                                        <h4 class="mb-0">
+                                            <i class="bi bi-table"></i> Lista de Movimientos
+                                        </h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <button type="button" class="btn btn-primary" onclick="cargarMovimientos()">
+                                                <i class="bi bi-arrow-clockwise"></i> Actualizar Lista
+                                            </button>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-outline-secondary" onclick="filtrarPorTipo()">
+                                                    <i class="bi bi-funnel"></i> Filtrar por Tipo
+                                                </button>
+                                                <button type="button" class="btn btn-outline-secondary" onclick="filtrarPorCuenta()">
+                                                    <i class="bi bi-credit-card"></i> Filtrar por Cuenta
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="table-responsive">
+                                            <table class="table table-striped table-hover">
+                                                <thead class="table-dark">
+                                                    <tr>
+                                                        <th>ID</th>
+                                                        <th>Cuenta ID</th>
+                                                        <th>Tipo</th>
+                                                        <th>Monto</th>
+                                                        <th>Saldo Anterior</th>
+                                                        <th>Saldo Nuevo</th>
+                                                        <th>Fecha</th>
+                                                        <th>Descripción</th>
+                                                        <th>Acciones</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="movimientosTableBody">
+                                                    <tr>
+                                                        <td colspan="9" class="text-center text-muted">
+                                                            <i class="bi bi-info-circle"></i> Haz clic en "Actualizar Lista" para cargar los movimientos
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="movimiento.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes del Sistema</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>">
+    <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="lib/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0">
+                <div class="bg-dark min-vh-100">
+                    <div class="p-3">
+                        <h4 class="text-white">
+                            <i class="bi bi-building"></i> Sistema
+                        </h4>
+                    </div>
+                    <nav class="nav flex-column">
+                        <a class="nav-link text-light px-3 py-2 mx-2 rounded" href="index.html">
+                            <i class="bi bi-house-door"></i> Inicio
+                        </a>
+                        <a class="nav-link text-light px-3 py-2 mx-2 rounded" href="persona.html">
+                            <i class="bi bi-person-plus"></i> Personas
+                        </a>
+                        <a class="nav-link text-light px-3 py-2 mx-2 rounded" href="clientes.html">
+                            <i class="bi bi-person-badge"></i> Clientes
+                        </a>
+                        <a class="nav-link text-light px-3 py-2 mx-2 rounded" href="cuenta.html">
+                            <i class="bi bi-credit-card"></i> Cuentas
+                        </a>
+                        <a class="nav-link text-light px-3 py-2 mx-2 rounded" href="movimiento.html">
+                            <i class="bi bi-arrow-left-right"></i> Movimientos
+                        </a>
+                        <a class="nav-link bg-primary text-white px-3 py-2 mx-2 rounded" href="reportes.html">
+                            <i class="bi bi-graph-up"></i> Reportes
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <div class="bg-light min-vh-100 p-4">
+                    <div class="container mt-3">
+                        <div class="row justify-content-center">
+                            <div class="col-md-12">
+                                <!-- Header -->
+                                <div class="text-center mb-4">
+                                    <h1 class="display-5 text-primary">
+                                  </i> Reportes del Sistema
+                                    </h1>
+                                    <p class="lead text-muted">Consulta información completa por cédula</p>
+                                </div>
+
+                                <!-- Alerta de éxito -->
+                                <div id="successAlert" class="alert alert-success d-none" role="alert">
+                                    <span id="successMessage"></span>
+                                </div>
+                                
+                                <!-- Alerta de error -->
+                                <div id="errorAlert" class="alert alert-danger d-none" role="alert">
+                                    <span id="errorMessage"></span>
+                                </div>
+
+                                <!-- Formulario de Búsqueda -->
+                                <div class="card bg-primary text-white mb-4">
+                                    <div class="card-header">
+                                        <h4 class="mb-0">
+                                            <i class="bi bi-search"></i> Búsqueda por Cédula
+                                        </h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <form id="reporteForm">
+                                            <div class="row">
+                                                <div class="col-md-8">
+                                                    <label for="cedula" class="form-label">
+                                                        <i class="bi bi-person-badge"></i> Número de Cédula
+                                                    </label>
+                                                    <input type="text" class="form-control form-control-lg" id="cedula" name="cedula" 
+                                                           placeholder="Ingrese el número de cédula" required>
+                                                    <div class="form-text text-white-50">
+                                                        Ingrese la cédula de la persona para generar el reporte completo
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4 d-flex align-items-end">
+                                                    <button type="submit" class="btn btn-light btn-lg w-100" id="btnBuscar">
+                                                        <i class="bi bi-search"></i> Buscar Reporte
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <!-- Resultados -->
+                                <div class="card shadow" id="resultadosCard" style="display: none;">
+                                    <div class="card-header bg-info text-white">
+                                        <h4 class="mb-0">
+                                            <i class="bi bi-table"></i> Resultados del Reporte
+                                        </h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <div>
+                                                <span class="badge bg-primary fs-6" id="totalRegistros">0 registros encontrados</span>
+                                            </div>
+                                            <div>
+                                                <button type="button" class="btn btn-outline-secondary" onclick="exportarReporte()">
+                                                    <i class="bi bi-download"></i> Exportar
+                                                </button>
+                                                <button type="button" class="btn btn-outline-primary" onclick="limpiarResultados()">
+                                                    <i class="bi bi-arrow-clockwise"></i> Nueva Búsqueda
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="table-responsive" style="max-height: 600px; overflow-y: auto;">
+                                            <table class="table table-striped table-hover">
+                                                <thead class="table-dark">
+                                                    <tr>
+                                                        <th>Nombre</th>
+                                                        <th>Edad</th>
+                                                        <th>Teléfono</th>
+                                                        <th>Contraseña</th>
+                                                        <th>Estado</th>
+                                                        <th>Número Cuenta</th>
+                                                        <th>Tipo Cuenta</th>
+                                                        <th>Saldo Inicial</th>
+                                                        <th>Monto</th>
+                                                        <th>Tipo Movimiento</th>
+                                                        <th>Saldo Nuevo</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="reportesTableBody">
+                                                    <tr>
+                                                        <td colspan="11" class="text-center text-muted">
+                                                            <i class="bi bi-info-circle"></i> Realice una búsqueda para ver los resultados
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Botón Regresar -->
+                                <div class="text-center mt-4">
+                                    <button type="button" class="btn btn-danger btn-lg" onclick="window.location.href='index.html'">
+                                        <i class="bi bi-arrow-left"></i> Regresar al Inicio
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="reportes.js"></script>
+</body>
+</html>

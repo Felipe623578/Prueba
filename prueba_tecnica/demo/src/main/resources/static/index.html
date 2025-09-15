@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>">
+    <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="lib/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+        }
+        .sidebar .nav-link {
+            color: #adb5bd;
+            padding: 12px 20px;
+            border-radius: 5px;
+            margin: 2px 10px;
+        }
+        .sidebar .nav-link:hover {
+            background-color: #495057;
+            color: white;
+        }
+        .sidebar .nav-link.active {
+            background-color: #007bff;
+            color: white;
+        }
+        .main-content {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0">
+                <div class="sidebar">
+                    <div class="p-3">
+                        <h4 class="text-white">
+                            <i class="bi bi-building"></i> Sistema
+                        </h4>
+                    </div>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="index.html">
+                            <i class="bi bi-house-door"></i> Inicio
+                        </a>
+                        <a class="nav-link" href="persona.html">
+                            <i class="bi bi-person-plus"></i> Personas
+                        </a>
+                        <a class="nav-link" href="clientes.html">
+                            <i class="bi bi-person-badge"></i> Clientes
+                        </a>
+                        <a class="nav-link" href="cuenta.html">
+                            <i class="bi bi-credit-card"></i> Cuentas
+                        </a>
+                        <a class="nav-link" href="movimiento.html">
+                            <i class="bi bi-arrow-left-right"></i> Movimientos
+                        </a>
+                        <a class="nav-link" href="reportes.html">
+                            <i class="bi bi-graph-up"></i> Reportes
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <div class="main-content p-4">
+                    <!-- Header -->
+                    <div class="text-center mb-5">
+                        <h1 class="display-4 text-primary">
+                            <i class="bi bi-house-door"></i> Bienvenido al Sistema
+                        </h1>
+                        <p class="lead text-muted">Sistema de Gestión Integral</p>
+                    </div>
+                    
+                    <!-- Cards de navegación -->
+                    <div class="row">
+                        <div class="col-lg-2 col-md-4 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-person-plus display-1 text-success mb-3"></i>
+                                    <h5 class="card-title">Personas</h5>
+                                    <p class="card-text">Registra nuevas personas en el sistema</p>
+                                    <a href="persona.html" class="btn btn-success">Ir a Personas</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-2 col-md-4 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-person-badge display-1 text-primary mb-3"></i>
+                                    <h5 class="card-title">Clientes</h5>
+                                    <p class="card-text">Gestiona la información de tus clientes</p>
+                                    <a href="clientes.html" class="btn btn-primary">Ir a Clientes</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-2 col-md-4 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-credit-card display-1 text-warning mb-3"></i>
+                                    <h5 class="card-title">Cuentas</h5>
+                                    <p class="card-text">Gestiona las cuentas bancarias de tus clientes</p>
+                                    <a href="cuenta.html" class="btn btn-warning">Ir a Cuentas</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-2 col-md-4 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-arrow-left-right display-1 text-info mb-3"></i>
+                                    <h5 class="card-title">Movimientos</h5>
+                                    <p class="card-text">Registra depósitos, retiros y transferencias</p>
+                                    <a href="movimiento.html" class="btn btn-info">Ir a Movimientos</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-2 col-md-4 mb-4">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <i class="bi bi-graph-up display-1 text-danger mb-3"></i>
+                                    <h5 class="card-title">Reportes</h5>
+                                    <p class="card-text">Consulta información completa por cédula</p>
+                                    <a href="reportes.html" class="btn btn-danger">Ir a Reportes</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
